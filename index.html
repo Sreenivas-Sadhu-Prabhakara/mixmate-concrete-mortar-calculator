@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>MixMate — concrete &amp; mortar material calculator · Open MSME</title>
+  <meta name="description" content="Work out cement bags, sand, aggregate and water for slabs, footings, columns, beams and plaster from your dimensions and the mix proportion your specification gives — with every step of the arithmetic shown. Free, offline, for builders in India and the Philippines.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="MixMate — concrete &amp; mortar material calculator · Open MSME">
+  <meta property="og:description" content="Cement bags, sand, aggregate and water from dimensions and a mix ratio — quantity estimating, not mix design.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">mixmate</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Construction · India &amp; Philippines</div>
+        <h1>Concrete &amp; mortar material calculator</h1>
+        <p class="lede">Cement bags, sand, coarse aggregate and water for a slab, footing, column, beam or plaster — from your dimensions and the mix proportion your specification gives you, with every step of the arithmetic shown so a mason or a supplier can check it.</p>
+        <div class="who">
+          <span class="pill">Small builders &amp; masons</span>
+          <span class="pill">Finishing contractors</span>
+          <span class="pill reg">IS 456 nominal range · IS 10262 · NSCP</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="scope">
+        <p><b>What this tool is.</b> A quantity estimator. It takes dimensions and a mix proportion <b>that you select or type in</b> and returns the materials to order, showing the working.</p>
+        <p><b>What it is not.</b> It is <b>not a mix design</b>. It does not determine what mix your structure needs, and it does not check strength, durability, cover or reinforcement. <b>The structural engineer's specification and the drawings govern.</b> Where a grade is above the nominal-mix range, this tool refuses to invent proportions and says a designed mix is required.</p>
+        <p><b>Where the numbers come from.</b> Volumes and bag counts are plain arithmetic, shown step by step. Mix proportions and the dry-volume factor are table and convention values kept in one editable file — each is labelled, and anything this tool cannot attribute to a published value is stamped <b>unverified</b>.</p>
+      </section>
+
+      <div class="cols calc">
+        <section class="card">
+          <h2>Inputs</h2>
+
+          <div class="field">
+            <label for="element">Element</label>
+            <select id="element"></select>
+            <p class="fine" id="element-note"></p>
+          </div>
+
+          <div class="row3" id="dims"></div>
+
+          <div class="field">
+            <label for="count" id="count-label">Number of items</label>
+            <div class="inp"><input type="number" id="count" min="1" step="1" inputmode="numeric" value="1"></div>
+          </div>
+
+          <div class="field">
+            <label>Mix</label>
+            <div class="seg" role="group" aria-label="Mix family" id="families"></div>
+          </div>
+
+          <div class="field" id="mix-field">
+            <label for="mix">Grade / proportion</label>
+            <select id="mix"></select>
+            <p class="fine" id="mix-note"></p>
+          </div>
+
+          <div class="field" id="custom-field" hidden>
+            <label for="custom">Your proportion <span class="hint">cement : sand : aggregate, or cement : sand</span></label>
+            <div class="inp"><input type="text" id="custom" inputmode="text" placeholder="1 : 2 : 4" value="1:2:4"></div>
+            <p class="fine">Taken from your drawing or specification. This tool does not check it.</p>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="dry">Dry-volume factor <span class="unver">convention</span></label>
+              <div class="inp"><input type="number" id="dry" min="1" max="2" step="0.01" inputmode="decimal" value="1.54"></div>
+            </div>
+            <div class="field">
+              <label for="wastage">Wastage</label>
+              <div class="inp has-suf"><input type="number" id="wastage" min="0" max="100" step="0.5" inputmode="decimal" value="5"><span class="suf">%</span></div>
+            </div>
+          </div>
+          <p class="fine" id="dry-note"></p>
+
+          <div class="row2">
+            <div class="field">
+              <label for="bag">Cement bag</label>
+              <div class="inp has-suf"><input type="number" id="bag" min="1" step="0.5" inputmode="decimal" value="50"><span class="suf">kg</span></div>
+              <div class="seg gap-top" id="bagsizes" role="group" aria-label="Bag mass"></div>
+            </div>
+            <div class="field">
+              <label for="wc">Water-cement ratio <span class="hint">from your mix design</span></label>
+              <div class="inp"><input type="number" id="wc" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 0.50"></div>
+              <p class="fine">Leave blank and no water figure is given. This tool does not assume one.</p>
+            </div>
+          </div>
+
+          <details class="settings field">
+            <summary>Exposure limit &amp; bulk densities</summary>
+            <div class="row2">
+              <div class="field">
+                <label for="exposure">Exposure condition <span class="hint">IS 456 classes</span></label>
+                <select id="exposure"></select>
+              </div>
+              <div class="field">
+                <label for="exmax">Maximum water-cement ratio <span class="unver">you supply</span></label>
+                <div class="inp"><input type="number" id="exmax" min="0" step="0.01" inputmode="decimal" placeholder="from your copy of IS 456"></div>
+              </div>
+            </div>
+            <p class="fine" id="exposure-note"></p>
+            <div class="row3">
+              <div class="field">
+                <label for="dcement">Cement <span class="hint">kg/m³</span></label>
+                <div class="inp"><input type="number" id="dcement" min="1" step="10" inputmode="numeric" value="1440"></div>
+              </div>
+              <div class="field">
+                <label for="dsand">Sand <span class="hint">kg/m³</span> <span class="unver">unverified</span></label>
+                <div class="inp"><input type="number" id="dsand" min="1" step="10" inputmode="numeric" value="1600"></div>
+              </div>
+              <div class="field">
+                <label for="dagg">Aggregate <span class="hint">kg/m³</span> <span class="unver">unverified</span></label>
+                <div class="inp"><input type="number" id="dagg" min="1" step="10" inputmode="numeric" value="1500"></div>
+              </div>
+            </div>
+            <p class="fine">Bulk densities only convert a volume into a mass for the order. Sand in particular bulks up when damp — measure your own, or order by volume and leave the mass out. Clear a field and the mass is left blank rather than guessed.</p>
+          </details>
+        </section>
+
+        <section class="card sticky" id="result-card">
+          <h2>Materials to order</h2>
+          <div id="result" aria-live="polite"></div>
+          <div class="btnrow noprint">
+            <button class="btn ghost" id="print" type="button">Print / Save PDF</button>
+            <button class="btn ghost small" id="copy" type="button">Copy order slip</button>
+            <span class="sp"></span>
+            <button class="btn ghost small" id="reset" type="button">Reset</button>
+          </div>
+          <div class="slipwrap noprint" id="slipwrap" hidden>
+            <label class="hint" for="slip">Order slip — the same numbers with their working</label>
+            <textarea id="slip" rows="14" readonly></textarea>
+          </div>
+        </section>
+      </div>
+
+      <section class="prose">
+        <h2>How the estimate is built</h2>
+        <ol>
+          <li><strong>Wet volume</strong> — the finished volume of the element, straight from your dimensions. A slab is length × width × thickness; a footing, column or beam is its three dimensions multiplied; plaster is area × thickness. Multiplied by the number of items. <em>Plain arithmetic.</em></li>
+          <li><strong>Dry volume</strong> — wet volume × the <strong>dry-volume factor</strong>. Loose dry cement, sand and aggregate occupy more space than the concrete they make, so you have to buy more than the finished volume. <em>A site convention, not a standard's requirement</em> — see below.</li>
+          <li><strong>Volume to order</strong> — dry volume + wastage %. Wastage is applied to the <strong>dry</strong> volume, after the factor, because what gets spilled, left in the mixer or over-ordered is dry material, not finished concrete.</li>
+          <li><strong>Split by the mix proportion</strong> — the volume to order is divided in the ratio's parts. For 1 : 1.5 : 3 the total is 5.5 parts, so cement takes 1 ÷ 5.5 of it. <em>Plain arithmetic on a table value.</em></li>
+          <li><strong>Cement mass and bags</strong> — cement volume × bulk density gives kilograms; kilograms ÷ bag mass gives bags, <strong>always rounded up</strong>, because part bags are not sold. <em>Arithmetic, on a conventional density you can change.</em></li>
+          <li><strong>Water</strong> — cement mass × the water-cement ratio <em>you</em> give (1 kg of water = 1 litre). The tool never assumes a ratio.</li>
+        </ol>
+
+        <h2>The 1.54 dry-volume factor is a convention</h2>
+        <p>It is not written in IS 456, IS 10262 or the NSCP as a required multiplier. It is long-standing site practice, and <strong>values from about 1.52 to 1.57 are all in use</strong> (some sites use a different figure again for mortar). It is the adjustable default here, labelled a convention, and you can change it — just be ready to say why. It is not a standard you can cite in a dispute.</p>
+
+        <h2>Nominal mixes stop at the lower grades — this is the important part</h2>
+        <p><strong>IS 456 tabulates nominal mix proportions only for the lower grades.</strong> Above that range, concrete needs a <strong>designed mix</strong> — proportions worked out for the actual cement, aggregates, water and workability by a qualified engineer, following the procedure in <strong>IS 10262</strong>.</p>
+        <p>Site convention casually quotes things like “M25 = 1:1:2”. <strong>That is not an IS nominal mix.</strong> Pick M25 or above in this tool and you get no proportions and no quantities — only a statement that a designed mix is required. That refusal is deliberate: a plausible-looking ratio for a structural grade is how under-strength concrete gets poured.</p>
+        <p>In the Philippines, the <strong>NSCP (National Structural Code of the Philippines)</strong> is a structural design code and proportions concrete by mix design, <strong>not</strong> by a volumetric class mix. The Class A / B / C proportions sites quote are associated with the <strong>DPWH Standard Specifications</strong> (Item 405, Structural Concrete) and with site practice — they are offered here as unverified starting values, never as NSCP requirements.</p>
+
+        <h2>What is derived and what is a table value</h2>
+        <table>
+          <thead><tr><th>Figure</th><th>Kind</th><th>Where it comes from</th></tr></thead>
+          <tbody>
+            <tr><td>Element volumes</td><td>Derived</td><td>Your dimensions, multiplied. Shown step by step.</td></tr>
+            <tr><td>Split by ratio, cement kg, bags, water litres</td><td>Derived</td><td>Plain arithmetic on the values above. Bags rounded up.</td></tr>
+            <tr><td>Dry-volume factor (1.54)</td><td><strong>Convention</strong></td><td>Site practice. Range about 1.52–1.57. Not in any standard this tool can cite.</td></tr>
+            <tr><td>Bulk densities (cement 1440, sand, aggregate)</td><td><strong>Convention</strong></td><td>Typical figures, varying with material and moisture. Editable; sand and aggregate are marked unverified.</td></tr>
+            <tr><td>Nominal mix proportions M5–M20</td><td><strong>Code value, unverified</strong></td><td>Grades inside the range <strong>IS 456</strong> tabulates. The strings (1:2:4 and so on) are the traditional volumetric proportions in common use, not figures quoted from the table — check them against your copy.</td></tr>
+            <tr><td>M25 and above</td><td><strong>Code value</strong></td><td>Outside the nominal range. No proportions. Designed mix per <strong>IS 10262</strong>.</td></tr>
+            <tr><td>Class A / B / C (Philippines)</td><td><strong>Convention, unverified</strong></td><td>Site practice associated with the <strong>DPWH Standard Specifications</strong>, Item 405. Not NSCP proportions.</td></tr>
+            <tr><td>Mortar 1:3 … 1:6</td><td><strong>Convention, unverified</strong></td><td>Common proportions. Your specification governs.</td></tr>
+            <tr><td>Maximum water-cement ratio by exposure</td><td><strong>Code value, not shipped</strong></td><td><strong>IS 456</strong> tabulates a maximum against each exposure class. This tool ships the limits <strong>empty on purpose</strong> and asks you to type yours in; until you do, it reports “not checked”, never a pass.</td></tr>
+          </tbody>
+        </table>
+        <p>Every one of these lives in a single file, <code>assets/mixdata.js</code>. Edit it once and the whole tool follows.</p>
+
+        <h2>Worked example you can check by hand</h2>
+        <p>Slab 5.000 m × 4.000 m × 125 mm, one slab, M20 (1 : 1.5 : 3), factor 1.54, wastage 5%, 50 kg bags, cement 1440 kg/m³, water-cement ratio 0.50:</p>
+        <p><code>5 × 4 × 0.125 = 2.500 m³</code> wet → <code>× 1.54 = 3.850 m³</code> dry → <code>+ 5% = 4.0425 m³</code> to order → cement <code>4.0425 × 1 ÷ 5.5 = 0.735 m³</code> → <code>× 1440 = 1058.4 kg</code> → <code>÷ 50 = 21.17 →</code> <strong>22 bags</strong>; sand <code>1.1025 m³</code>; aggregate <code>2.205 m³</code>; water <code>1058.4 × 0.50 = 529.2 litres</code>.</p>
+
+        <details class="assumptions">
+          <summary>Assumptions, rounding and limits</summary>
+          <p><strong>Units are explicit everywhere.</strong> Lengths, widths, heights, depths and plaster faces are entered in metres; slab, plaster and screed thicknesses and column and beam sections in millimetres — each field says which. Internally every value is an exact integer of a named unit (millimetres, cubic centimetres, grams, millilitres), never a binary floating-point number.</p>
+          <p><strong>Rounding.</strong> Divisions round half away from zero. Volumes are exact to 1 cm³ and displayed to three decimal places of a cubic metre. <strong>Cement bags are rounded UP to the whole bag, always</strong> — one gram over costs a bag. Sand and aggregate are not rounded up; they are bought by volume or by load, so the figure is left as calculated. Because these quantities become purchase orders, every rounding rule here is covered by a test.</p>
+          <p><strong>Plaster.</strong> Entered as length × height × thickness per face; the area is shown as its own step. If you already have an area from a bill of quantities, enter it as the length with a height of 1.</p>
+          <p><strong>Not included.</strong> No deduction for reinforcement displacement, openings, door and window jambs, drops, chamfers or haunches — subtract or add those yourself. No admixtures, no fly ash or GGBS replacement, no aggregate grading, no bulking correction for damp sand, no formwork, no labour, no cost. Volumes are of the element as you describe it.</p>
+          <p><strong>Mortar.</strong> A two-part proportion gives cement and sand only. No coarse-aggregate row is shown at all, rather than a zero.</p>
+          <p><strong>Failures are loud.</strong> A missing dimension, an unparseable ratio or a mix with no data in the file stops the estimate and says so. The tool never shows zero quantities in place of an answer it does not have.</p>
+          <p><strong>Everything is local.</strong> No network calls, no uploads, no analytics, no storage of your figures beyond the page you have open (only your light/dark preference is remembered). Close the tab and nothing is kept.</p>
+        </details>
+
+        <div class="note">Estimating quantities to order, not designing concrete. Confirm the grade, the mix and the water-cement ratio against the structural drawings and specification before anything is poured.</div>
+
+        <h2>Related tool</h2>
+        <p>Taking off steel for the same job? <a href="https://sreenivas-sadhu-prabhakara.github.io/rebarcalc-bbs-steel-weight/">RebarCalc — bar bending schedule &amp; steel weight</a> covers reinforcement; MixMate covers the concrete and mortar it sits in.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/mixdata.js"></script>
+  <script src="assets/mix.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
