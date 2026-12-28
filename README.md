@@ -14,8 +14,8 @@ Live: <https://sreenivas-sadhu-prabhakara.github.io/mixmate-concrete-mortar-calc
   plinth beam / lintel, and plaster or screed (area × thickness), each with a count.
   Every dimension field states its unit — metres for lengths and heights, millimetres for
   slab and plaster thicknesses and for column and beam sections.
-- **Mix**: pick an IS 456 nominal-range grade (M5–M20), a Philippine class mix, a mortar
-  proportion, or type your own from the drawing (`1:1.5:3`, `1 : 2 : 4`, `1-2-4`, or a
+- **Mix**: pick an IS 456 nominal-range grade (M5–M20), a Philippine site mix letter (not a
+  DPWH class; a DPWH Item 405 class is refused as a designed mix), a mortar proportion, or type your own from the drawing (`1:1.5:3`, `1 : 2 : 4`, `1-2-4`, or a
   two-part `1:4` for mortar).
 - **Quantities**: wet volume → dry volume → volume to order → split by the ratio → cement
   mass → **bags, rounded up** → water from the water-cement ratio you give. Volumes are

@@ -393,5 +393,5 @@ test("DPWH Item 405 classes are designed mixes: no ratio, no quantities, a named
     assert.match(r.message, /approved mix design/);
   }
   const c = M.compute({ element: "slab", dims: { length: 5000n, width: 4000n, thickness: 125n }, count: 1n, mix: D.find("DPWH-C") });
-  assert.match(c.message, /MORE cement than Class A/, "DPWH Class C is the richest, not the lean site mix C");
+  assert.match(c.message, /MORE cement than Class A/, "DPWH Class C is richer than Class A, not the lean site mix C");
 });
