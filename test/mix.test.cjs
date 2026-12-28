@@ -369,8 +369,29 @@ test("every mix entry is attributable, or is marked unverified", () => {
   assert.match(D.conventions.dryVolumeFactor.source, /NOT A REQUIREMENT OF ANY STANDARD/);
   assert.equal(D.conventions.dryVolumeFactor.lo, "1.52");
   assert.equal(D.conventions.dryVolumeFactor.hi, "1.57");
-  // Philippine class mixes must not be attributed to NSCP
+  // Philippine site mix letters must not be attributed to NSCP, nor to DPWH Item 405
   for (const m of D.mixes.filter((x) => x.family === "ph-class")) {
-    assert.match(m.source + m.sourceRef, /DPWH|not an NSCP|NOT by a volumetric/i);
+    assert.match(m.source + m.sourceRef, /not an NSCP|NOT by a volumetric/i);
+    assert.match(m.label, /not DPWH Class/);
+    assert.ok(!/associated with the DPWH/i.test(m.source + m.sourceRef), m.id + " must not tie the site letter to DPWH Item 405");
+    assert.match(m.source, /DPWH Class C needs MORE cement than Class A/);
   }
+});
+
+test("DPWH Item 405 classes are designed mixes: no ratio, no quantities, a named refusal", () => {
+  const ids = ["DPWH-A", "DPWH-B", "DPWH-C", "DPWH-P", "DPWH-SEAL"];
+  for (const id of ids) {
+    const m = D.find(id);
+    assert.ok(m, id + " is offered");
+    assert.equal(m.designMix, true);
+    assert.equal(m.parts, null);
+    assert.match(m.sourceRef, /Department Order 32 s\.2025/);
+    assert.match(m.source, /could not be read/, id + " must not present the older cement figure as current");
+    const r = M.compute({ element: "slab", dims: { length: 5000n, width: 4000n, thickness: 125n }, count: 1n, mix: m });
+    assert.equal(r.ok, false, id + " must not produce quantities");
+    assert.equal(r.reason, "design-mix-required");
+    assert.match(r.message, /approved mix design/);
+  }
+  const c = M.compute({ element: "slab", dims: { length: 5000n, width: 4000n, thickness: 125n }, count: 1n, mix: D.find("DPWH-C") });
+  assert.match(c.message, /MORE cement than Class A/, "DPWH Class C is the richest, not the lean site mix C");
 });

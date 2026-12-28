@@ -30,7 +30,14 @@
 
   var IS456 = "IS 456 — Plain and Reinforced Concrete, Code of Practice (Bureau of Indian Standards). Check the edition and table numbering in your own copy.";
   var IS10262 = "IS 10262 — Concrete Mix Proportioning, Guidelines (Bureau of Indian Standards).";
-  var DPWH = "Philippine site convention. Class mixes of this form are associated with the DPWH Standard Specifications for Highways, Bridges and Airports (Item 405, Structural Concrete). Verify against the current issue and against your project specification.";
+  /* Philippine site letters vs DPWH Item 405 classes are TWO DIFFERENT SYSTEMS.
+     Checked 22 Dec 2026: https://aedoconstruction.com/blog/concrete-mix-ratio-philippines/ (reports reading DPWH Department Order 32 s.2025,
+     10 Feb 2025); older Table 405.2 copy: https://dpwhaccreditedme.blogspot.com/2017/04/item-405-structural-concrete.html (April 2017). */
+  var PH_SITE = "Philippine site estimating habit: letters for volumetric site mixes (AA 1:1.5:3, A 1:2:4, B 1:2.5:5, C 1:3:6; C is the leanest). These letters have nothing to do with DPWH Item 405 classes. Source: https://aedoconstruction.com/blog/concrete-mix-ratio-philippines/ (checked 22 Dec 2026). Your project specification governs.";
+  var DPWH = "DPWH Standard Specifications, Item 405 Structural Concrete, current text Department Order 32 s.2025 (10 Feb 2025) as reported at https://aedoconstruction.com/blog/concrete-mix-ratio-philippines/ (checked 22 Dec 2026; the order itself was not read). The class letter sets the use and aggregate size; the strength is stated beside it in the plans and proven by trial mixes.";
+  var DPWH_OLD = " Older Table 405.2 (https://dpwhaccreditedme.blogspot.com/2017/04/item-405-structural-concrete.html) gave a minimum cement content for this class of ";
+  var DPWH_UNCONF = " — whether DO 32 s.2025 kept that figure could not be read, so this tool does not compute with it. Take the cement content from the approved mix design.";
+  var NOT_DPWH = " If your plans say DPWH Class A, B or C, do not use these mixes: pick the DPWH class instead. DPWH Class C needs MORE cement than Class A.";
   var SITE = "Site practice / project specification. Not a value published in a standard.";
 
   /* ---- mixes -----------------------------------------------------------
@@ -64,12 +71,30 @@
       source: "Above the nominal-mix range — designed mix required.", sourceRef: IS456 + " Design procedure: " + IS10262 },
 
     /* Philippines — class mixes */
-    { id: "PH-A", family: "ph-class", label: "Class A", parts: "1:2:4",   designMix: false, kind: "code", verified: false,
-      source: "Philippine class mix as quoted on site. NSCP (National Structural Code of the Philippines) is a structural design code and proportions concrete by ACI-style mix design, NOT by a volumetric class mix — do not cite NSCP for this ratio.", sourceRef: DPWH },
-    { id: "PH-B", family: "ph-class", label: "Class B", parts: "1:2.5:5", designMix: false, kind: "code", verified: false,
-      source: "Philippine class mix as quoted on site. Not an NSCP proportion.", sourceRef: DPWH },
-    { id: "PH-C", family: "ph-class", label: "Class C", parts: "1:3:6",   designMix: false, kind: "code", verified: false,
-      source: "Philippine class mix as quoted on site. Not an NSCP proportion.", sourceRef: DPWH },
+    /* Philippines — site mix letters. Ids kept so nothing that names them breaks. */
+    { id: "PH-A", family: "ph-class", label: "Site mix A — not DPWH Class A", parts: "1:2:4",   designMix: false, kind: "convention", verified: false,
+      source: "Philippine site mix letter, by volume. NSCP (National Structural Code of the Philippines) is a structural design code and proportions concrete by ACI-style mix design, NOT by a volumetric class mix — do not cite NSCP for this ratio." + NOT_DPWH, sourceRef: PH_SITE },
+    { id: "PH-B", family: "ph-class", label: "Site mix B — not DPWH Class B", parts: "1:2.5:5", designMix: false, kind: "convention", verified: false,
+      source: "Philippine site mix letter, by volume. Not an NSCP proportion." + NOT_DPWH, sourceRef: PH_SITE },
+    { id: "PH-C", family: "ph-class", label: "Site mix C — not DPWH Class C", parts: "1:3:6",   designMix: false, kind: "convention", verified: false,
+      source: "Philippine site mix letter, by volume, and the leanest of them. Not an NSCP proportion." + NOT_DPWH, sourceRef: PH_SITE },
+
+    /* Philippines — DPWH Item 405 classes. Designed mixes: parts MUST stay null. */
+    { id: "DPWH-A", family: "ph-dpwh", label: "DPWH Class A", parts: null, designMix: true, kind: "code", verified: false,
+      refusal: "DPWH Class A is a designed mix (superstructures and heavily reinforced members). This tool will not turn it into a site ratio. Take the cement content from the approved mix design.",
+      source: "DPWH Class A: superstructures and heavily reinforced parts." + DPWH_OLD + "360 kg/m³ (9 bags of 40 kg), max water/cement 0.53" + DPWH_UNCONF, sourceRef: DPWH },
+    { id: "DPWH-B", family: "ph-dpwh", label: "DPWH Class B", parts: null, designMix: true, kind: "code", verified: false,
+      refusal: "DPWH Class B is a designed mix (footings, gravity walls). This tool will not turn it into a site ratio. Take the cement content from the approved mix design.",
+      source: "DPWH Class B: footings and gravity walls." + DPWH_OLD + "320 kg/m³ (8 bags of 40 kg), max water/cement 0.58" + DPWH_UNCONF, sourceRef: DPWH },
+    { id: "DPWH-C", family: "ph-dpwh", label: "DPWH Class C", parts: null, designMix: true, kind: "code", verified: false,
+      refusal: "DPWH Class C is a designed mix (thin reinforced sections, railings, precast piles) and needs MORE cement than Class A — not the lean site mix C. This tool will not turn it into a site ratio. Take the cement content from the approved mix design.",
+      source: "DPWH Class C: thin reinforced sections, railings, precast piles." + DPWH_OLD + "380 kg/m³ (9.5 bags of 40 kg), max water/cement 0.55" + DPWH_UNCONF, sourceRef: DPWH },
+    { id: "DPWH-P", family: "ph-dpwh", label: "DPWH Class P", parts: null, designMix: true, kind: "code", verified: false,
+      refusal: "DPWH Class P is a designed mix. This tool will not turn it into a site ratio. Take the cement content from the approved mix design.",
+      source: "DPWH Class P." + DPWH_OLD + "440 kg/m³ (11 bags of 40 kg), max water/cement 0.49" + DPWH_UNCONF, sourceRef: DPWH },
+    { id: "DPWH-SEAL", family: "ph-dpwh", label: "DPWH Seal", parts: null, designMix: true, kind: "code", verified: false,
+      refusal: "DPWH Seal concrete is a designed mix. This tool will not turn it into a site ratio. Take the cement content from the approved mix design.",
+      source: "DPWH Seal concrete." + DPWH_OLD + "380 kg/m³ (9.5 bags of 40 kg), max water/cement 0.58" + DPWH_UNCONF, sourceRef: DPWH },
 
     /* Mortar / plaster — cement : sand */
     { id: "MT-1-3", family: "mortar", label: "1:3 cement mortar", parts: "1:3", designMix: false, kind: "convention", verified: false,
@@ -85,7 +110,8 @@
   var families = [
     { id: "in-nominal", label: "India — IS 456 nominal mix range", note: "IS 456 tabulates nominal mixes only for the lower grades." },
     { id: "in-design",  label: "India — designed mix grades",      note: "No proportions. A designed mix per IS 10262 is required." },
-    { id: "ph-class",   label: "Philippines — class mix",          note: "Site convention, not an NSCP proportion." },
+    { id: "ph-class",   label: "Philippines — site mix letters",   note: "Site convention, not an NSCP proportion and not a DPWH class." },
+    { id: "ph-dpwh",    label: "Philippines — DPWH Item 405 class", note: "No proportions. A designed (approved) mix is required." },
     { id: "mortar",     label: "Mortar / plaster (cement : sand)", note: "Proportion comes from your specification." }
   ];
 
@@ -142,7 +168,7 @@
     bagSizes: bagSizes,
     exposures: exposures,
     exposureNote: exposureNote,
-    refs: { IS456: IS456, IS10262: IS10262, DPWH: DPWH, SITE: SITE },
+    refs: { IS456: IS456, IS10262: IS10262, DPWH: DPWH, PH_SITE: PH_SITE, SITE: SITE },
     /* Returns the entry or null. Callers must treat null as "no mix data"
        and must NOT fall back to zero quantities. */
     find: function (id) {

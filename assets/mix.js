@@ -207,7 +207,7 @@
     if (mix.designMix) {
       return {
         ok: false, reason: "design-mix-required", mix: mix, volume: vol,
-        message: "Grade " + mix.label + " needs a DESIGNED mix, not a nominal one. This tool will not invent proportions for it."
+        message: mix.refusal || ("Grade " + mix.label + " needs a DESIGNED mix, not a nominal one. This tool will not invent proportions for it.")
       };
     }
     var r = input.ratio;

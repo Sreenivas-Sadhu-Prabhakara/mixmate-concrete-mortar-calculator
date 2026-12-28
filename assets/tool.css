@@ -18,8 +18,8 @@ section.card + section.card { margin-top:22px; }
 
 /* stamps */
 .stamp { display:inline-block; font-family:var(--mono); font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:4px 9px; border-radius:6px; border:1px solid; margin-bottom:12px; }
-.stamp.draft { color:var(--warn); border-color:color-mix(in srgb,var(--warn) 45%,var(--line)); background:color-mix(in srgb,var(--warn) 12%,var(--surface)); }
-.stamp.checked { color:var(--ok); border-color:color-mix(in srgb,var(--ok) 45%,var(--line)); background:color-mix(in srgb,var(--ok) 12%,var(--surface)); }
+.stamp.draft { color:color-mix(in srgb,var(--warn) 70%,var(--ink)); border-color:color-mix(in srgb,var(--warn) 45%,var(--line)); background:color-mix(in srgb,var(--warn) 12%,var(--surface)); }
+.stamp.checked { color:color-mix(in srgb,var(--ok) 70%,var(--ink)); border-color:color-mix(in srgb,var(--ok) 45%,var(--line)); background:color-mix(in srgb,var(--ok) 12%,var(--surface)); }
 .confirm { display:flex; gap:9px; align-items:flex-start; font-size:.85rem; color:var(--ink-2); margin:0 0 14px; cursor:pointer; }
 .confirm input { margin-top:3px; accent-color:var(--tool); flex:none; }
 

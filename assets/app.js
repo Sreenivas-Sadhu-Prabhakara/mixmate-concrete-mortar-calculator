@@ -219,7 +219,9 @@
       if (res.reason === "design-mix-required") {
         out.appendChild(blocked("Designed mix required — no proportions given", [
           { text: res.message },
-          { text: "Grades above the nominal-mix range must be proportioned for the actual cement, aggregates, water and workability by a qualified engineer, following IS 10262. There is no nominal ratio to apply." },
+          { text: res.mix.family === "ph-dpwh"
+            ? "A DPWH class is proportioned by an approved mix design for the actual cement, aggregates and water, and proven by trial mixes; the strength is stated in the plans. There is no site ratio to apply."
+            : "Grades above the nominal-mix range must be proportioned for the actual cement, aggregates, water and workability by a qualified engineer, following IS 10262. There is no nominal ratio to apply." },
           { text: "Site talk quotes ratios for these grades. This tool will not: a plausible-looking proportion for a structural grade is how under-strength concrete gets poured. Get the mix design, then enter its proportion under “Your own proportion”." },
           { cls: "src", text: "Source: " + res.mix.sourceRef }
         ]));
@@ -260,6 +262,7 @@
 
     // table
     var wrap = el("div", "tablewrap");
+    wrap.tabIndex = 0; // a scrolling box must be reachable by keyboard
     var t = el("table", "qty");
     var thead = el("thead"), hr = el("tr");
     ["Material", "Volume m\u00b3", "Volume cft", "Mass / bags"].forEach(function (h, i) { hr.appendChild(el("th", i ? "num" : null, h)); });
